@@ -1,0 +1,16 @@
+// Selected measures from the collaborative MEM 6287 project.
+Encounters = COUNTROWS(Encounters)
+Total Bed Days = SUM(Encounters[Length Of Stay])
+Avg LOS = AVERAGE(Encounters[Length Of Stay])
+Avg Pre-Op Days = AVERAGE(Encounters[Pre Operative Days])
+Long Stay % = DIVIDE(SUM(Encounters[Long Stay]), [Encounters])
+// Calculated column:
+Expected LOS = CALCULATE(AVERAGE(Encounters[Length Of Stay]), ALLEXCEPT(Encounters, Encounters[Procedure Description]))
+// Measures:
+Expected LOS (avg) = AVERAGE(Encounters[Expected LOS])
+LOS Index = DIVIDE(SUM(Encounters[Length Of Stay]), SUM(Encounters[Expected LOS]))
+Excess Bed Days = ROUND(SUM(Encounters[Length Of Stay]) - SUM(Encounters[Expected LOS]), 0)
+FSAs = DISTINCTCOUNT(Encounters[fsa])
+Encounters per FSA = DIVIDE([Encounters], [FSAs])
+Avg Dwelling Value = AVERAGE(Encounters[Average Dwelling Value])
+Avg Gross Rent = AVERAGE(Encounters[Average Gross Rent])
