@@ -1,0 +1,9 @@
+metric,value,unit
+Hospital encounters,4090,encounters
+Total bed days,12687,days
+Average length of stay,3.1,days
+Physicians,26,count
+Institutions,2,count
+Long stays,6.8,percent
+Patients waiting at least one day,1238,encounters
+Potential bed days saved through physician benchmarking,260,days
